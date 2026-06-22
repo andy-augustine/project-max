@@ -1,0 +1,46 @@
+patient:
+  name: "Max Augustine"
+  species: "Canine"
+  breed: "Bullmastiff"
+  age_years: 2
+  weight_lbs: 100
+  sex: "Male Neutered"
+  primary_owner: "Andy Augustine"
+
+diagnostics:
+  primary_diagnosis: "Suggestive of large cell lymphoma"
+  confirmation_status: "Cytologically suggestive; awaiting immunophenotyping"
+  sample_date: "2026-06-18T16:12:00-04:00"
+  clinic: "Foothills Animal Clinic"
+  location: "Rutherfordton, NC"
+  test_provider: "Zoetis Diagnostics"
+  test_id: 10054096
+  patient_id: 61158
+  site_location: "Left Lymph Node"
+  procedure: "Fine Needle Aspirate (FNA)"
+  
+cytology_metrics:
+  cellularity: "High"
+  hemodilution: "High"
+  small_lymphocytes: "Rare"
+  intermediate_lymphocytes: "Marked"
+  large_lymphocytes: "Moderate"
+  plasma_cells: "Rare"
+  neutrophils: "Rare"
+  macrophages: "Rare"
+  eosinophils: "Rare"
+
+molecular_targets_of_interest:
+  - gene: "CD20"
+    relevance: "Dominant B-cell antigen; standard targeting molecule"
+  - gene: "CD79b"
+    relevance: "B-cell receptor signaling component; overexpressed in DLBCL"
+  - gene: "c-KIT"
+    relevance: "Tyrosine kinase oncogene; target of Palladia (Toceranib)"
+  - pathway: "PI3K/Akt/mTOR"
+    relevance: "Key cell-growth signalling pathway overactive in high-grade lymphomas"
+
+clinical_team:
+  primary_vet: "Foothills Animal Clinic"
+  referral_oncologist_clinic: "Upstate Vet Emergency + Specialty Care"
+  referral_status: "Appointment Scheduled"
