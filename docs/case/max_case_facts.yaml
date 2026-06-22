@@ -1,0 +1,88 @@
+patient:
+  name: "Max Augustine"
+  species: "Canine"
+  breed: "Bullmastiff"
+  date_of_birth: "2023-04-01"
+  age_years: 3            # corrected from 2; DOB per Upstate Vet consent form
+  weight_lbs: 100
+  sex: "Male Neutered"
+  color: "Black & Brindle"
+  primary_owner: "Augustine family"   # personal contact details intentionally omitted (public repo)
+
+diagnostics:
+  primary_diagnosis: "Suggestive of large cell lymphoma"
+  confirmation_status: "Cytologically suggestive; immunophenotype (B vs T) PENDING"
+  sample_date: "2026-06-18T16:12:00-04:00"
+  clinic: "Foothills Animal Clinic"
+  location: "Rutherfordton, NC"
+  test_provider: "Zoetis Diagnostics"
+  test_id: 10054096
+  patient_id: 61158
+  site_location: "Left Lymph Node"
+  procedure: "Fine Needle Aspirate (FNA)"
+
+cytology_metrics:
+  cellularity: "High"
+  hemodilution: "High"
+  small_lymphocytes: "Rare"
+  intermediate_lymphocytes: "Marked"
+  large_lymphocytes: "Moderate"
+  plasma_cells: "Rare"
+  neutrophils: "Rare"
+  macrophages: "Rare"
+  eosinophils: "Rare"
+
+# Tests ordered / sent at the first oncology visit (2026-06-22).
+diagnostics_in_flight:
+  - test: "Flow cytometry immunophenotyping"
+    purpose: "Determine B-cell vs T-cell lineage (drives prognosis + protocol)"
+    status: "Sent 2026-06-22"
+  - test: "CBC / serum chemistry"
+    purpose: "Baseline labs / organ function"
+    status: "Sent 2026-06-22"
+  - test: "ImpriMed Personalized Prediction Profile"
+    type: "Functional ex vivo drug-response assay (live cells) + immunophenotype"
+    purpose: "Predict which chemo drugs Max's live tumor cells respond to"
+    cost_usd_approx: 1000
+    status: "Ordered 2026-06-22; pending confirmation clinic has in-date live-cell media tubes"
+
+treatment:
+  visit_2026_06_22:
+    administered:
+      - drug: "L-asparaginase (Elspar)"
+        rationale: "Begin cytoreduction WITHOUT steroid-monotherapy resistance trap; bridge to CHOP"
+    held:
+      - drug: "Prednisone"
+        rationale: "Hold until full CHOP protocol begins (avoid single-agent steroid resistance)"
+  planned_next_visit:
+    - "Prednisone + full multi-agent CHOP protocol"
+  pre_doxorubicin_todo:
+    - "Ask about baseline echocardiogram (giant breed; doxorubicin cardiotoxicity)"
+
+# NOTE: corrected from the original packet. See docs/status/PROJECT_STATUS.md.
+molecular_notes:
+  recurrent_lymphoma_genes_literature:   # candidates IF research sequencing is ever pursued
+    - "TP53"
+    - "TRAF3"
+    - "POT1"
+    - "SATB1"
+    - "FBXW7"
+    - "PTEN"
+    - "MYC (dysregulation)"
+  therapeutic_surface_markers:           # markers, NOT mutated drivers
+    - marker: "CD20 (MS4A1)"
+      note: "B-cell marker. NOT a recurrently mutated oncogene. Human anti-CD20 (rituximab) does not bind canine CD20 effectively."
+    - marker: "CD79b"
+      note: "B-cell receptor component; immunophenotyping marker."
+  corrections:
+    - "REMOVED c-KIT as a lymphoma target: KIT/Palladia is a mast-cell-tumor driver, not a lymphoma driver."
+    - "Vidium (120-gene) and FidoCure (56-gene) are targeted clinical panels, NOT whole-genome tumor-normal sequencing."
+
+clinical_team:
+  primary_vet: "Foothills Animal Clinic (Rutherfordton, NC)"
+  referral_oncologist_clinic: "Upstate Vet Emergency + Specialty Care (Greenville, SC)"
+  referral_status: "Seen 2026-06-22; treatment initiated"
+  reference_labs:
+    immunophenotyping: "Colorado State University Clinical Hematopathology Lab (flow / PARR)"
+    functional_drug_response: "ImpriMed"
+    genomic_panel_options: ["Vidium SearchLight DNA (120 genes)", "FidoCure (56 genes)"]
